@@ -13,7 +13,6 @@ export const links = {
   email: "huzaifakhanjadoon80@gmail.com",
   github: "https://github.com/huzaifajadoon700",
   linkedin: "https://www.linkedin.com/in/hkjadoon",
-  fiverr: "https://www.fiverr.com/sellers/huzaifakhan155",
 };
 
 export const skills = [

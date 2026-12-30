@@ -5,7 +5,6 @@ import { links, profile } from "../data/portfolio";
 const socials = [
   { name: "GitHub", href: links.github },
   { name: "LinkedIn", href: links.linkedin },
-  { name: "Fiverr", href: links.fiverr },
 ];
 
 const Contact = () => {

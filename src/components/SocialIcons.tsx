@@ -3,7 +3,6 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
-import { TbBrandFiverr } from "react-icons/tb";
 import { useEffect } from "react";
 import { links } from "../data/portfolio";
 
@@ -65,11 +64,6 @@ const SocialIcons = () => {
         <span>
           <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
             <FaLinkedinIn />
-          </a>
-        </span>
-        <span>
-          <a href={links.fiverr} aria-label="Fiverr" target="_blank" rel="noreferrer">
-            <TbBrandFiverr />
           </a>
         </span>
       </div>
