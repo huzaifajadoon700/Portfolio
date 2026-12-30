@@ -3,9 +3,9 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
-import { TbNotes } from "react-icons/tb";
+import { TbBrandFiverr } from "react-icons/tb";
 import { useEffect } from "react";
-import HoverLinks from "./HoverLinks";
+import { links } from "../data/portfolio";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -58,22 +58,21 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/huzaifajadoon700" target="_blank" rel="noreferrer">
+          <a href={links.github} aria-label="GitHub" target="_blank" rel="noreferrer">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com/in/hkjadoon" target="_blank" rel="noreferrer">
+          <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
             <FaLinkedinIn />
           </a>
         </span>
-      </div>
-      <a className="resume-button" href="#">
-        <HoverLinks text="RESUME" />
         <span>
-          <TbNotes />
+          <a href={links.fiverr} aria-label="Fiverr" target="_blank" rel="noreferrer">
+            <TbBrandFiverr />
+          </a>
         </span>
-      </a>
+      </div>
     </div>
   );
 };

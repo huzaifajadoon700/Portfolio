@@ -21,6 +21,7 @@
   position: fixed;
   width: 300px;
   height: 300px;
+  opacity: 0.5;
   background-color: #22d3ee;
   box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
   filter: blur(60px);
@@ -61,6 +62,7 @@
   display: none;
   width: 300px;
   height: 300px;
+  opacity: 0.5;
   background-color: #22d3ee;
   box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
   filter: blur(50px);
@@ -178,147 +180,94 @@
 .landing-intro h2 {
   margin: 0;
   color: var(--accentColor);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 300;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
 .landing-intro h1 {
   margin: 0;
-  letter-spacing: 2px;
-  font-size: 28px;
-  line-height: 28px;
-  font-weight: 500;
-  font-family: "Geist", sans-serif;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 600;
 }
-
-/* .landing-intro h1 span {
-   font-weight: 200; 
-} */
 
 .landing-info {
   position: absolute;
-  right: 50%;
-  transform: translateX(50%);
+  left: 0;
+  right: 0;
   bottom: 40px;
-  top: inherit;
   z-index: 9;
 }
 
 .landing-info h3 {
-  font-size: 22px;
-  letter-spacing: 2px;
-  font-weight: 300;
-  color: var(--accentColor);
   margin: 0;
+  color: var(--accentColor);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 1px;
 }
 
 .landing-info h2 {
   margin: 0;
-  margin-top: -20px;
-  margin-left: 20px;
-  font-family: "Geist", sans-serif;
+  font-size: 34px;
+  line-height: 1.15;
   font-weight: 600;
-  font-size: 32px;
-  line-height: 40px;
-  position: relative;
+}
+
+.landing-info p {
+  max-width: 420px;
+  margin: 14px 0 22px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #b9c0cc;
+}
+
+.landing-actions {
   display: flex;
-  flex-wrap: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.landing-h2-info-1 {
-  position: absolute;
-  top: 0;
+.landing-btn {
+  padding: 11px 20px;
+  border: 1px solid #3a4557;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-h2.landing-info-h2 {
-  color: #14b8a6;
-  font-size: 42px;
-  width: 120%;
-  margin: 0;
-  font-family: "Geist", sans-serif;
-  font-weight: 600;
-  position: relative;
-  margin-left: -5px;
+.landing-btn:hover {
+  border-color: var(--accentColor);
 }
 
-.landing-h2-2 {
-  position: absolute;
-  top: 0;
+.landing-btn-primary {
+  background-color: var(--accentColor);
+  border-color: var(--accentColor);
+  color: #06201c;
 }
 
-.landing-info-h2::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 120%;
-  z-index: 3;
-  background-image: linear-gradient(0deg,
-      var(--backgroundColor) 40%,
-      rgba(0, 0, 0, 0) 110%);
-  top: 0;
-  left: 0;
+.landing-btn-primary:hover {
+  background-color: #99f6e4;
+  border-color: #99f6e4;
+  color: #06201c;
 }
 
 @media screen and (min-width: 500px) {
   .landing-circle2 {
     display: block;
   }
-
-  .character-model {
-    z-index: 0;
-  }
-
-  .landing-info h3 {
-    font-size: 18px;
-  }
-
-  .landing-intro h2 {
-    font-size: 18px;
-  }
-
-  .landing-intro h1 {
-    font-size: 30px;
-    line-height: 30px;
-  }
-
-  .landing-info h2 {
-    font-size: 35px;
-    line-height: 40px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 38px;
-  }
 }
 
 @media screen and (min-width: 768px) {
-  .character-model {
-    height: 80vh;
-  }
-
-  .landing-intro h2 {
-    font-size: 25px;
-  }
-
   .landing-intro h1 {
-    font-size: 40px;
-    line-height: 35px;
-  }
-
-  .landing-info h3 {
-    font-size: 25px;
+    font-size: 44px;
   }
 
   .landing-info h2 {
-    font-size: 45px;
-    line-height: 42px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 55px;
+    font-size: 44px;
   }
 }
 
@@ -330,68 +279,49 @@ h2.landing-info-h2 {
     position: fixed;
   }
 
+  /* The model covers the whole hero, so only the face reacts to the mouse
+     and the buttons under it stay clickable. */
+  .character-container,
+  .character-model {
+    pointer-events: none;
+  }
+
+  .character-hover {
+    pointer-events: auto;
+  }
+
   .character-model::after,
   .character-model::before {
     display: none;
   }
 
-  .landing-intro {
+  .landing-intro,
+  .landing-info {
     top: 50%;
-    left: auto;
-    right: 66%;
-    transform: translate(0%, -50%);
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .landing-intro {
+    left: 8%;
+    right: auto;
   }
 
   .landing-info {
-    bottom: auto;
-    top: 51%;
-    z-index: inherit;
-    text-align: left;
-    transform: translate(0%, -50%);
-    right: auto;
-    left: 66%;
+    left: 70%;
+    right: 0;
   }
 }
 
 @media screen and (min-width: 1200px) {
-  .landing-intro {
-    top: 50%;
-    left: auto;
-    right: 70%;
-    transform: translate(0%, -50%);
-  }
-
-  .landing-info {
-    bottom: auto;
-    top: 51%;
-    z-index: inherit;
-    text-align: left;
-    transform: translate(0%, -50%);
-    right: auto;
-    left: 70%;
+  .landing-intro h1,
+  .landing-info h2 {
+    font-size: clamp(46px, 3.7vw, 68px);
   }
 }
 
-@media screen and (min-width: 1600px) {
-  .landing-intro h2 {
-    font-size: 35px;
-  }
-
-  .landing-intro h1 {
-    font-size: 60px;
-    line-height: 55px;
-  }
-
-  .landing-info h3 {
-    font-size: 35px;
-  }
-
-  .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 75px;
+@media screen and (max-width: 1024px) {
+  .nav-fade {
+    height: 84px;
   }
 }

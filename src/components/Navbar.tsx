@@ -8,6 +8,14 @@ import "./styles/Navbar.css";
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
+const sections = [
+  { id: "about", label: "ABOUT" },
+  { id: "skills", label: "SKILLS" },
+  { id: "experience", label: "EXPERIENCE" },
+  { id: "work", label: "PROJECTS" },
+  { id: "contact", label: "CONTACT" },
+];
+
 const Navbar = () => {
   useEffect(() => {
     smoother = ScrollSmoother.create({
@@ -23,7 +31,7 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
+    let links = document.querySelectorAll(".header ul a, .landing-btn[data-href]");
     links.forEach((elem) => {
       let element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
@@ -45,29 +53,14 @@ const Navbar = () => {
         <a href="/#" className="navbar-title" data-cursor="disable">
           HJ
         </a>
-        <a
-          href="mailto:huzaifakhanjadoon80@gmail.com"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          huzaifakhanjadoon80@gmail.com
-        </a>
         <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a data-href={`#${section.id}`} href={`#${section.id}`}>
+                <HoverLinks text={section.label} />
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 

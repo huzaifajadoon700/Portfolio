@@ -15,13 +15,11 @@
 .header ul {
   font-size: 12px;
   display: flex;
-  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  column-gap: 40px;
-  row-gap: 8px;
-  align-items: end;
+  column-gap: 18px;
+  align-items: center;
 }
 .header ul li {
   margin-left: 0px;
@@ -29,16 +27,6 @@
   color: #ccc;
   font-weight: 600;
   cursor: pointer;
-}
-.navbar-connect {
-  position: absolute;
-  display: none;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 15px;
-  letter-spacing: 1px;
-  font-weight: 500;
 }
 .navbar-title {
   font-weight: 700;
@@ -50,9 +38,8 @@
     padding: 20px 0px;
   }
   .header ul {
-    flex-direction: row;
-    align-items: center;
-    font-size: 14px;
+    column-gap: 24px;
+    font-size: 13px;
   }
   .header ul li {
     color: #eae5ec;
@@ -61,23 +48,22 @@
     font-size: 16px;
   }
 }
-@media only screen and (min-width: 900px) {
-  .navbar-connect {
-    display: block;
-  }
-}
 @media only screen and (min-width: 1200px) {
   .header {
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
-    font-size: 16px;
-  }
-  .navbar-connect {
-    font-size: 16px;
+    column-gap: 44px;
+    font-size: 15px;
   }
   .navbar-title {
     font-size: 18px;
+  }
+}
+/* Small phones: keep only the main links so the bar stays on one line */
+@media only screen and (max-width: 499px) {
+  .header ul li:nth-child(1),
+  .header ul li:nth-child(3) {
+    display: none;
   }
 }

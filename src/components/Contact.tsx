@@ -1,53 +1,43 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { links, profile } from "../data/portfolio";
+
+const socials = [
+  { name: "GitHub", href: links.github },
+  { name: "LinkedIn", href: links.linkedin },
+  { name: "Fiverr", href: links.fiverr },
+];
 
 const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
-      <div className="contact-container">
-        <h3>Contact</h3>
-        <div className="contact-flex">
-          <div className="contact-box">
-            <h4>Email</h4>
-            <p>
-              <a href="mailto:huzaifakhanjadoon80@gmail.com" data-cursor="disable">
-                huzaifakhanjadoon80@gmail.com
-              </a>
-            </p>
-            <h4>Education</h4>
-            <p>BS Computer Science</p>
-          </div>
-          <div className="contact-box">
-            <h4>Social</h4>
+      <h2 className="section-heading">Contact</h2>
+      <div className="contact-flex">
+        <a
+          href={`mailto:${links.email}`}
+          className="contact-email"
+          data-cursor="disable"
+        >
+          {links.email}
+        </a>
+        <div className="contact-links">
+          {socials.map((social) => (
             <a
-              href="https://github.com/huzaifajadoon700"
+              key={social.name}
+              href={social.href}
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              Github <MdArrowOutward />
+              {social.name} <MdArrowOutward />
             </a>
-            <a
-              href="https://www.linkedin.com/in/hkjadoon"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Linkedin <MdArrowOutward />
-            </a>
-          </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Huzaifa Jadoon</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2025
-            </h5>
-          </div>
+          ))}
         </div>
       </div>
+      <p className="contact-footer">
+        <MdCopyright /> 2026 {profile.firstName} {profile.lastName}
+      </p>
     </div>
   );
 };

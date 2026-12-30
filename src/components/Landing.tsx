@@ -1,5 +1,6 @@
 import { PropsWithChildren } from "react";
 import "./styles/Landing.css";
+import { links, profile } from "../data/portfolio";
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
@@ -9,21 +10,32 @@ const Landing = ({ children }: PropsWithChildren) => {
           <div className="landing-intro">
             <h2>Hello! I'm</h2>
             <h1>
-              HUZAIFA
+              {profile.firstName}
               <br />
-              <span>JADOON</span>
+              <span>{profile.lastName}</span>
             </h1>
           </div>
           <div className="landing-info">
-            <h3>A Full Stack</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Developer</div>
-              <div className="landing-h2-2">Engineer</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Engineer</div>
-              <div className="landing-h2-info-1">Developer</div>
-            </h2>
+            <h3>Full Stack</h3>
+            <h2>Developer</h2>
+            <p>{profile.tagline}</p>
+            <div className="landing-actions">
+              <a
+                href="#work"
+                data-href="#work"
+                className="landing-btn landing-btn-primary"
+                data-cursor="disable"
+              >
+                View projects
+              </a>
+              <a
+                href={`mailto:${links.email}`}
+                className="landing-btn"
+                data-cursor="disable"
+              >
+                Email me
+              </a>
+            </div>
           </div>
         </div>
         {children}
